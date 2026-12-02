@@ -1,0 +1,66 @@
+name: Launch-week change request
+description: Decide whether to take a fixed-price web change now, defer it, or hold it.
+title: "[Launch change] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        One request per issue. Use a private repository for real client work. Do not enter credentials, personal data, or confidential terms in a public issue.
+        **Pending means do not start the change.** This form records a decision; it cannot enforce one.
+  - type: textarea
+    id: request
+    attributes:
+      label: Requested change
+      description: State the change and the expected outcome.
+      placeholder: Add booking alongside the approved contact form.
+    validations:
+      required: true
+  - type: textarea
+    id: baseline
+    attributes:
+      label: Approved release baseline
+      description: State what is already approved and what stays unchanged if the request is deferred.
+    validations:
+      required: true
+  - type: textarea
+    id: impact
+    attributes:
+      label: Impact on price and schedule
+      description: Include estimates and assumptions. Mark unknown estimates as unknown, not zero.
+    validations:
+      required: true
+  - type: dropdown
+    id: recommendation
+    attributes:
+      label: Recommended disposition
+      options:
+        - Take in this release
+        - Next release
+        - Hold
+    validations:
+      required: true
+  - type: dropdown
+    id: approval
+    attributes:
+      label: Client approval status
+      options:
+        - Pending
+        - Approved
+        - Declined
+      default: 0
+    validations:
+      required: true
+  - type: textarea
+    id: approval_ref
+    attributes:
+      label: Decision deadline and approval reference
+      description: Include the deadline and time zone. If approved, identify the authorized private record of the decision. Never share private URLs publicly.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance check and fallback
+      description: Define how to accept the change and what to do if a test fails or approval is late.
+    validations:
+      required: true
